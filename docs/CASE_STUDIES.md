@@ -14,7 +14,7 @@
 - **Result:** official build blocked before compilation because the environment has JDK 17 and the project targets Java 21; a compatibility run with `--release 17` passed 6 tests.
 - **Limitations:** the official test result still requires rerun with JDK 21.
 - **Human participation:** requirements and acceptance were supplied by the owner; final review remains pending.
-- **Commit reference:** pending commit on `portfolio/professional-audit`.
+- **Commit reference:** `e44d13e` and `02070b2` on `portfolio/professional-audit`.
 
 ## 2. Safe operational errors
 
