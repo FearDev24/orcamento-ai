@@ -1,0 +1,27 @@
+# Case studies
+
+## 1. Financial validation centralization
+
+- **Problem identified:** REST and AI tool inputs reached persistence without a single visible validation boundary.
+- **Expected behavior:** invalid or ambiguous financial data must be rejected before persistence.
+- **Observed behavior:** `TransacaoService.salvar` delegated directly to the repository.
+- **Requirements defined:** positive amount, maximum two decimal places, required fields, trimmed bounded description, default current date, no future dates.
+- **Agent instructions:** preserve Java/Spring, do not rewrite the application, add tests independent of external AI services.
+- **Alternatives:** controller-only validation; JPA annotations only; service validation plus persistence constraints.
+- **Chosen implementation:** service validation plus `@Column` precision/nullability.
+- **Files modified:** `TransacaoService.java`, `Transacao.java`, `RegraNegocioException.java`, `TransacaoServiceTest.java`.
+- **Tests executed:** Maven test attempted on 2026-12-07.
+- **Result:** blocked before compilation because the environment has JDK 17 and the project targets Java 21.
+- **Limitations:** test result requires rerun with JDK 21.
+- **Human participation:** requirements and acceptance were supplied by the owner; final review remains pending.
+- **Commit reference:** pending commit on `portfolio/professional-audit`.
+
+## 2. Safe operational errors
+
+- **Problem identified:** the global exception handler returned `e.getMessage()` to clients.
+- **Expected behavior:** clients receive an actionable safe message without stack or infrastructure details.
+- **Observed behavior:** internal exception messages could be exposed.
+- **Chosen implementation:** stable error codes and generic response for unexpected failures.
+- **Files modified:** `GlobalExceptionHandler.java`.
+- **Validation:** static review completed; HTTP smoke test requires JDK 21.
+- **Human participation:** final review pending.

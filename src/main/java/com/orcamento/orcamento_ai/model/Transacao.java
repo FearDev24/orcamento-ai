@@ -17,13 +17,20 @@ public class Transacao {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, length = 160)
     private String descricao;
+
+    @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal valor;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
     private TipoTransacao tipo;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
     private CategoriaTransacao categoria;
+
+    @Column(nullable = false)
     private LocalDate data;
 }
