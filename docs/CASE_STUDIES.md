@@ -25,3 +25,12 @@
 - **Files modified:** `GlobalExceptionHandler.java`.
 - **Validation:** static review completed; HTTP smoke test requires JDK 21.
 - **Human participation:** final review pending.
+
+## 3. Failure cleanup in the audio adapter
+
+- **Problem identified:** a failure during conversion, transcription, LLM execution or TTS could leave temporary files behind.
+- **Expected behavior:** the adapter must clean temporary artifacts on success and failure.
+- **Chosen implementation:** `AudioController` now uses `try/finally` and rejects an empty upload before starting the pipeline.
+- **Files modified:** `AudioController.java`.
+- **Validation:** source compilation and the 6-test compatibility suite passed with `--release 17`; audio binaries were not available for an end-to-end test.
+- **Human participation:** final review pending.

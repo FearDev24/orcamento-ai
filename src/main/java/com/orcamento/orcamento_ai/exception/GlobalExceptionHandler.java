@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -15,6 +16,15 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErroResposta> tratarRegraNegocio(RegraNegocioException e) {
         return ResponseEntity.badRequest()
                 .body(new ErroResposta("REGRA_NEGOCIO", e.getMessage()));
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErroResposta> tratarRequisicaoInvalida(HttpMessageNotReadableException e) {
+        return ResponseEntity.badRequest()
+                .body(new ErroResposta(
+                        "REQUISICAO_INVALIDA",
+                        "O corpo da requisição contém JSON, enum ou data inválidos."
+                ));
     }
 
     @ExceptionHandler(Exception.class)
