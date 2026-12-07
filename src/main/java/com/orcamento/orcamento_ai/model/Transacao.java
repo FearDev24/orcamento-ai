@@ -33,4 +33,7 @@ public class Transacao {
 
     @Column(nullable = false)
     private LocalDate data;
+
+    @Column(name = "chave_idempotencia", unique = true, length = 100)
+    private String chaveIdempotencia;
 }

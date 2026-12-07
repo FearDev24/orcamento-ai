@@ -42,7 +42,8 @@ public class OrcamentoTools {
             BigDecimal valor,
             TipoTransacao tipo,
             CategoriaTransacao categoria,
-            String referenciaData
+            String referenciaData,
+            String chaveIdempotencia
     ) {
         Transacao transacao = new Transacao();
 
@@ -50,6 +51,7 @@ public class OrcamentoTools {
         transacao.setValor(valor);
         transacao.setTipo(tipo);
         transacao.setCategoria(categoria);
+        transacao.setChaveIdempotencia(chaveIdempotencia);
 
         transacao.setData(resolverData(referenciaData));
 

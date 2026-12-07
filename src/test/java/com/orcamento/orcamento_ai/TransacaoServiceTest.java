@@ -35,6 +35,35 @@ class TransacaoServiceTest {
     }
 
     @Test
+    void mesmaChaveRetornaAOperacaoOriginalSemDuplicar() {
+        Transacao primeira = transacao("Mercado", "50", TipoTransacao.DESPESA);
+        primeira.setChaveIdempotencia("pedido-1");
+
+        Transacao segunda = transacao("Mercado", "50.00", TipoTransacao.DESPESA);
+        segunda.setChaveIdempotencia("pedido-1");
+
+        Transacao salva = service.salvar(primeira);
+        Transacao repetida = service.salvar(segunda);
+
+        assertThat(repetida.getId()).isEqualTo(salva.getId());
+        assertThat(service.listarTodas()).hasSize(1);
+    }
+
+    @Test
+    void mesmaChaveComPayloadDiferenteERejeitada() {
+        Transacao primeira = transacao("Mercado", "50", TipoTransacao.DESPESA);
+        primeira.setChaveIdempotencia("pedido-2");
+        service.salvar(primeira);
+
+        Transacao diferente = transacao("Aluguel", "50", TipoTransacao.DESPESA);
+        diferente.setChaveIdempotencia("pedido-2");
+
+        assertThatThrownBy(() -> service.salvar(diferente))
+                .isInstanceOf(RegraNegocioException.class)
+                .hasMessageContaining("idempotência");
+    }
+
+    @Test
     void calculaSaldoComPrecisaoDecimal() {
         service.salvar(transacao("Salário", "3200.00", TipoTransacao.RECEITA));
         service.salvar(transacao("Mercado", "45.90", TipoTransacao.DESPESA));
@@ -74,6 +103,7 @@ class TransacaoServiceTest {
         transacao.setCategoria(tipo == TipoTransacao.RECEITA
                 ? CategoriaTransacao.RENDA
                 : CategoriaTransacao.ALIMENTACAO);
+        transacao.setChaveIdempotencia("teste-" + descricao);
         return transacao;
     }
 }

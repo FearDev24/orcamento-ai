@@ -2,7 +2,7 @@
 
 ## Next increments
 
-1. Add an idempotency key to transaction commands and a database constraint.
+1. Add request tracing and audit history around the existing idempotency-key protection.
 2. Add date/category filters and a summary endpoint with explicit period semantics.
 3. Add CSV import as an isolated application service with preview and human confirmation.
 4. Add document extraction as an experimental adapter; never persist an AI result without validation status.

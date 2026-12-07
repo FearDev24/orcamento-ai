@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class TransacaoService {
@@ -21,6 +22,15 @@ public class TransacaoService {
 
     public Transacao salvar(Transacao transacao) {
         validar(transacao);
+        Transacao existente = repository.findByChaveIdempotencia(transacao.getChaveIdempotencia())
+                .orElse(null);
+        if (existente != null) {
+            if (!mesmaOperacao(existente, transacao)) {
+                throw new RegraNegocioException(
+                        "A chave de idempotência já foi usada para outra transação.");
+            }
+            return existente;
+        }
         return repository.save(transacao);
     }
 
@@ -58,7 +68,25 @@ public class TransacaoService {
         if (transacao.getData().isAfter(LocalDate.now())) {
             throw new RegraNegocioException("A data da transação não pode estar no futuro.");
         }
+        String chave = transacao.getChaveIdempotencia() == null
+                ? ""
+                : transacao.getChaveIdempotencia().trim();
+        if (chave.isBlank()) {
+            throw new RegraNegocioException("A chave de idempotência é obrigatória.");
+        }
+        if (chave.length() > 100) {
+            throw new RegraNegocioException("A chave de idempotência deve ter no máximo 100 caracteres.");
+        }
+        transacao.setChaveIdempotencia(chave);
         transacao.setDescricao(descricao);
+    }
+
+    private boolean mesmaOperacao(Transacao a, Transacao b) {
+        return Objects.equals(a.getDescricao(), b.getDescricao())
+                && a.getValor().compareTo(b.getValor()) == 0
+                && a.getTipo() == b.getTipo()
+                && a.getCategoria() == b.getCategoria()
+                && Objects.equals(a.getData(), b.getData());
     }
 
     public List<Transacao> listarTodas() {

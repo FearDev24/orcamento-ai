@@ -35,4 +35,13 @@ Also check invalid amount, missing category and a future date. A valid response 
 
 ## Audit result
 
-On 2026-12-07 the repository was inspected with JDK 17, while `pom.xml` targets Java 21. The official command stopped with `release version 21 not supported`. A compatibility run with `--release 17` then passed 6 tests: 1 context test and 5 transaction-rule tests. This is useful source validation but is not a replacement for the required Java 21 run.
+On 2026-12-07 the official Maven wrapper was executed with JDK 21.0.11 and an isolated H2 path:
+
+```text
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+The suite includes replay and conflicting-payload checks for the idempotency key. The initial Java 21 run did not exit because a local Surefire configuration referenced an undefined `mockito.version` in its `-javaagent` path. Defining the managed Mockito version (`5.23.0`) fixed the fork/pipe failure. The isolated command used `ORCAMENTO_DB_PATH=target/audit-full-db/orcamento` and `ORCAMENTO_DDL_AUTO=create-drop`, so it did not touch `data/orcamento.mv.db`.
+
+The same source also passed a compatibility run with JDK 17 using `--release 17`. The official evidence for the project is the Java 21 run above; no Ollama or audio binary was required by the automated suite. HTTP smoke tests and audio execution remain separate manual checks.
