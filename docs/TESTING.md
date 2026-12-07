@@ -35,4 +35,4 @@ Also check invalid amount, missing category and a future date. A valid response 
 
 ## Audit result
 
-On 2026-12-07 the repository was inspected with JDK 17, while `pom.xml` targets Java 21. Maven stopped during compilation with `release version 21 not supported`; no test was marked as passed from that run.
+On 2026-12-07 the repository was inspected with JDK 17, while `pom.xml` targets Java 21. The official command stopped with `release version 21 not supported`. A compatibility run with `--release 17` then passed 6 tests: 1 context test and 5 transaction-rule tests. This is useful source validation but is not a replacement for the required Java 21 run.

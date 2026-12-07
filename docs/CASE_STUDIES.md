@@ -11,8 +11,8 @@
 - **Chosen implementation:** service validation plus `@Column` precision/nullability.
 - **Files modified:** `TransacaoService.java`, `Transacao.java`, `RegraNegocioException.java`, `TransacaoServiceTest.java`.
 - **Tests executed:** Maven test attempted on 2026-12-07.
-- **Result:** blocked before compilation because the environment has JDK 17 and the project targets Java 21.
-- **Limitations:** test result requires rerun with JDK 21.
+- **Result:** official build blocked before compilation because the environment has JDK 17 and the project targets Java 21; a compatibility run with `--release 17` passed 6 tests.
+- **Limitations:** the official test result still requires rerun with JDK 21.
 - **Human participation:** requirements and acceptance were supplied by the owner; final review remains pending.
 - **Commit reference:** pending commit on `portfolio/professional-audit`.
 

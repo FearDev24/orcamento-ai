@@ -119,9 +119,9 @@ GET /assistente?mensagem=Qual%20%C3%A9%20o%20meu%20saldo%3F
 
 ## Testing
 
-`TransacaoServiceTest` covers positive money normalization, balance precision, required fields, excessive decimal places and future dates. These tests do not need an external LLM.
+`TransacaoServiceTest` covers positive money normalization, balance precision, required fields, excessive decimal places and future dates. These tests do not need an external LLM. In this audit, 6 tests passed using `--release 17` as a compatibility check; the official Java 21 build still needs to be run.
 
-The full build was not verified in the audit environment because it currently exposes JDK 17 while this project targets Java 21. That is an environment limitation, not a passing result.
+The official Java 21 build was not verified because the audit environment exposes JDK 17. The compatibility test with `--release 17` is recorded separately and is not a substitute for Java 21 validation.
 
 ## AI-assisted development
 
