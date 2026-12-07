@@ -41,7 +41,7 @@ Configurações principais: `ORCAMENTO_DB_PATH`, `ORCAMENTO_DDL_AUTO`, `ORCAMENT
 
 ## Testes
 
-`TransacaoServiceTest` verifica normalização monetária, saldo, campos obrigatórios, casas decimais e datas futuras sem depender de Ollama. Nesta auditoria, 6 testes passaram com `--release 17` como validação de compatibilidade; ainda falta executar a build oficial com Java 21.
+`TransacaoServiceTest` verifica normalização monetária, saldo, campos obrigatórios, casas decimais, datas futuras e replay/conflito de chave de idempotência sem depender de Ollama. Em 07/12/2026, a build oficial com Java 21 passou nos 8 testes.
 
 ## Desenvolvimento assistido por IA
 
