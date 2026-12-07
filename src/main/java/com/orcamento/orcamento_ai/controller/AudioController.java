@@ -33,39 +33,46 @@ public class AudioController {
             @RequestParam("arquivo") MultipartFile arquivo
     ) throws Exception {
 
-        Path original = Files.createTempFile("audio-original-", ".tmp");
-
-        arquivo.transferTo(original);
-
-        Path wav = audioConversaoService.converterParaWav(original);
-
-        String texto = transcricaoService.transcrever(
-                wav.toAbsolutePath().toString()
-        );
-
-
-        if (texto == null || texto.isBlank()) {
-            return ResponseEntity
-                    .badRequest()
-                    .body("Não foi possível transcrever o áudio.".getBytes());
+        if (arquivo.isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body("O arquivo de áudio é obrigatório.".getBytes());
         }
 
+        Path original = Files.createTempFile("audio-original-", ".tmp");
+        Path wav = null;
+        Path audioResposta = null;
 
-        String resposta = assistenteService.perguntar(texto);
+        try {
+            arquivo.transferTo(original);
 
+            wav = audioConversaoService.converterParaWav(original);
 
+            String texto = transcricaoService.transcrever(
+                    wav.toAbsolutePath().toString()
+            );
 
-        Path audioResposta = ttsService.gerarAudio(resposta);
+            if (texto == null || texto.isBlank()) {
+                return ResponseEntity
+                        .badRequest()
+                        .body("Não foi possível transcrever o áudio.".getBytes());
+            }
 
-        byte[] bytes = Files.readAllBytes(audioResposta);
+            String resposta = assistenteService.perguntar(texto);
+            audioResposta = ttsService.gerarAudio(resposta);
+            byte[] bytes = Files.readAllBytes(audioResposta);
 
-        Files.deleteIfExists(original);
-        Files.deleteIfExists(wav);
-        Files.deleteIfExists(audioResposta);
-
-        return ResponseEntity.ok()
-                .header("Content-Type", "audio/wav")
-                .body(bytes);
+            return ResponseEntity.ok()
+                    .header("Content-Type", "audio/wav")
+                    .body(bytes);
+        } finally {
+            Files.deleteIfExists(original);
+            if (wav != null) {
+                Files.deleteIfExists(wav);
+            }
+            if (audioResposta != null) {
+                Files.deleteIfExists(audioResposta);
+            }
+        }
 
 }
 
