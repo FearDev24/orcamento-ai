@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: orcamento_imports
+      POSTGRES_USER: importer
+      POSTGRES_PASSWORD: importer_dev_only
+    ports:
+      - "5433:5432"
+    volumes:
+      - importer_pgdata:/var/lib/postgresql/data
+
+  importer:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://importer:importer_dev_only@postgres:5432/orcamento_imports
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+
+volumes:
+  importer_pgdata:

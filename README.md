@@ -121,6 +121,10 @@ GET /assistente?mensagem=Qual%20%C3%A9%20o%20meu%20saldo%3F
 
 `TransacaoServiceTest` covers positive money normalization, balance precision, required fields, excessive decimal places, future dates and idempotency-key replay/conflict behavior. These tests do not need an external LLM. On 2026-12-07, the official Java 21 Maven run passed all 8 tests.
 
+## Complementary Python/FastAPI module
+
+The local module in integrations/python-fastapi is an optional CSV statement importer and reconciliation service. Its boundary is deliberate: Python validates, normalizes and proposes review states; Java remains responsible for the financial domain and posting rules. The module’s local suite passed 4 tests with fictitious data and in-memory SQLite. It is not a replacement for the Java core or a production integration.
+
 ## AI-assisted development
 
 The owner reports using OpenAI Codex, Claude Code and ChatGPT for planning, implementation, investigation and review. The repository documents the workflow and separates owner-confirmed facts from evidence that still requires human review. See [docs/AI_DEVELOPMENT.md](docs/AI_DEVELOPMENT.md) and [docs/CASE_STUDIES.md](docs/CASE_STUDIES.md).
@@ -128,7 +132,7 @@ The owner reports using OpenAI Codex, Claude Code and ChatGPT for planning, impl
 ## Known limitations and roadmap
 
 - No authentication or multi-user isolation.
-- No CSV import, reconciliation or human-review workflow yet.
+- The complementary CSV importer is local and separate; it does not yet perform production integration, authentication or document ingestion.
 - Financial writes require a caller-provided idempotency key; replaying the same key returns the original operation, while reusing it with a different payload is rejected.
 - Audio dependencies are external local tools and are not exercised by the unit tests.
 - H2 is suitable for demonstration, not a production financial datastore.

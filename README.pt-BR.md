@@ -43,6 +43,10 @@ Configurações principais: `ORCAMENTO_DB_PATH`, `ORCAMENTO_DDL_AUTO`, `ORCAMENT
 
 `TransacaoServiceTest` verifica normalização monetária, saldo, campos obrigatórios, casas decimais, datas futuras e replay/conflito de chave de idempotência sem depender de Ollama. Em 07/12/2026, a build oficial com Java 21 passou nos 8 testes.
 
+## Módulo complementar Python/FastAPI
+
+O módulo local em integrations/python-fastapi é um importador opcional de extratos CSV e serviço de conciliação. A fronteira é deliberada: Python valida, normaliza e propõe estados de revisão; o Java continua responsável pelo domínio financeiro e pelas regras de lançamento. A suíte local do módulo passou em 4 testes com dados fictícios e SQLite em memória. Ele não substitui o núcleo Java nem é uma integração de produção.
+
 ## Desenvolvimento assistido por IA
 
 O proprietário informa uso de OpenAI Codex, Claude Code e ChatGPT no planejamento, implementação, investigação e revisão. Os registros separam fatos confirmados de evidências que ainda precisam de revisão humana. Consulte [docs/AI_DEVELOPMENT.md](docs/AI_DEVELOPMENT.md) e [docs/CASE_STUDIES.md](docs/CASE_STUDIES.md).
@@ -50,7 +54,7 @@ O proprietário informa uso de OpenAI Codex, Claude Code e ChatGPT no planejamen
 ## Limitações atuais
 
 - Sem autenticação ou separação por usuário.
-- Sem importação CSV, conciliação ou validação humana de resultados.
+- O importador CSV complementar é local e separado; ainda não faz integração de produção, autenticação ou ingestão de documentos reais.
 - Sem chave de idempotência para comandos financeiros repetidos.
 - Ferramentas de áudio externas não são cobertas pelos testes unitários.
 - H2 é adequado para demonstração, não para um sistema financeiro de produção.
