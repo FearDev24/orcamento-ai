@@ -4,6 +4,11 @@
 
 Assistente de finanças pessoais em desenvolvimento, construído com Java, Spring Boot, Spring AI, JPA e H2. O projeto demonstra regras de domínio, API REST, tool calling com LLM local e desenvolvimento de software assistido por IA.
 
+> **Foco do portfólio:** Java 21, Spring Boot, Spring AI, Ollama, APIs REST, precisão monetária,
+> idempotência e um módulo complementar Python/FastAPI para CSV, detecção de duplicidades e revisão
+> humana. A suíte Java passou em **8 testes** e a suíte Python local em **4 testes**. O módulo Python
+> funciona localmente; a integração produtiva com o núcleo financeiro Java continua pendente.
+
 ## Status
 
 **MVP em desenvolvimento.** O modelo de transações e a API manual estão implementados. O assistente e o fluxo de áudio são integrações experimentais e dependem de serviços e binários locais que não são versionados.
@@ -45,7 +50,16 @@ Configurações principais: `ORCAMENTO_DB_PATH`, `ORCAMENTO_DDL_AUTO`, `ORCAMENT
 
 ## Módulo complementar Python/FastAPI
 
-O módulo local em integrations/python-fastapi é um importador opcional de extratos CSV e serviço de conciliação. A fronteira é deliberada: Python valida, normaliza e propõe estados de revisão; o Java continua responsável pelo domínio financeiro e pelas regras de lançamento. A suíte local do módulo passou em 4 testes com dados fictícios e SQLite em memória. Ele não substitui o núcleo Java nem é uma integração de produção.
+O módulo local em `integrations/python-fastapi` é um importador opcional de extratos CSV e serviço de conciliação. Ele valida e normaliza linhas, detecta candidatas a duplicidade por fingerprint de transação, sugere categorias e mantém registros pendentes de revisão humana. O Java continua responsável pelo domínio financeiro e pelas regras de lançamento. A suíte local passou em 4 testes com dados fictícios e SQLite em memória. Ele não substitui o núcleo Java nem é uma integração de produção.
+
+Para reproduzir a validação Python local:
+
+```powershell
+cd integrations/python-fastapi
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[test]"
+.\.venv\Scripts\python.exe -m pytest -q
+```
 
 ## Desenvolvimento assistido por IA
 
@@ -55,7 +69,7 @@ O proprietário informa uso de OpenAI Codex, Claude Code e ChatGPT no planejamen
 
 - Sem autenticação ou separação por usuário.
 - O importador CSV complementar é local e separado; ainda não faz integração de produção, autenticação ou ingestão de documentos reais.
-- Sem chave de idempotência para comandos financeiros repetidos.
+- Comandos financeiros exigem chave de idempotência; repetir a mesma chave com o mesmo payload devolve a operação original, enquanto reutilizá-la com payload diferente é rejeitado.
 - Ferramentas de áudio externas não são cobertas pelos testes unitários.
 - H2 é adequado para demonstração, não para um sistema financeiro de produção.
 

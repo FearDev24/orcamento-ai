@@ -4,6 +4,11 @@
 
 Orçamento AI is a work-in-progress personal finance assistant built with Java, Spring Boot, Spring AI, JPA and H2. It is the portfolio project used to demonstrate domain rules, REST APIs, local LLM tool calling and AI-assisted software engineering.
 
+> **Portfolio focus:** Java 21, Spring Boot, Spring AI, Ollama, REST APIs, monetary precision,
+> idempotent writes, and a complementary Python/FastAPI CSV importer with duplicate detection and
+> human review. The Java suite passed **8 tests** and the local Python suite passed **4 tests**.
+> The Python module works locally; productive integration with the Java financial core remains pending.
+
 ## Project status
 
 **MVP in development.** The domain model and manual transaction API are implemented. The assistant and audio pipeline are experimental integrations and require local services and binaries that are not committed to the repository.
@@ -123,7 +128,16 @@ GET /assistente?mensagem=Qual%20%C3%A9%20o%20meu%20saldo%3F
 
 ## Complementary Python/FastAPI module
 
-The local module in integrations/python-fastapi is an optional CSV statement importer and reconciliation service. Its boundary is deliberate: Python validates, normalizes and proposes review states; Java remains responsible for the financial domain and posting rules. The module’s local suite passed 4 tests with fictitious data and in-memory SQLite. It is not a replacement for the Java core or a production integration.
+The local module in `integrations/python-fastapi` is an optional CSV statement importer and reconciliation service. It validates and normalizes rows, detects duplicate candidates with transaction fingerprints, proposes categories and leaves records pending human review. Java remains responsible for the financial domain and posting rules. The module’s local suite passed 4 tests with fictitious data and in-memory SQLite. It is not a replacement for the Java core or a production integration.
+
+Reproduce the local Python validation:
+
+```powershell
+cd integrations/python-fastapi
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[test]"
+.\.venv\Scripts\python.exe -m pytest -q
+```
 
 ## AI-assisted development
 

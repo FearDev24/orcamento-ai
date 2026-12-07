@@ -27,6 +27,10 @@ python -m venv .venv
 
 Open `http://127.0.0.1:8000/docs` for the OpenAPI UI.
 
+The recorded local validation uses the service layer, SQLite persistence and the generated
+OpenAPI contract. The sandbox's Python 3.14/HTTP-client combination did not complete a
+`TestClient` request, so live HTTP calls remain a manual follow-up rather than a claimed test.
+
 ## Example CSV
 
 ```csv
@@ -43,4 +47,5 @@ Use only fictitious data in local demonstrations. The importer intentionally lea
 docker compose up --build
 ```
 
-The compose file is for development only. It contains a development password and must not be used as a production secret.
+The image installs the optional PostgreSQL driver required by the compose URL. The compose file
+is for development only; it contains a development password and must not be used as a production secret.
